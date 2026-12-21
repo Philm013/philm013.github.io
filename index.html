@@ -1,584 +1,889 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>PhilM013 | Radical Minimalist Portfolio</title>
-    <meta name="description" content="Scientific and engineering tools built with radical minimalism.">
-    
+    <title>PhilM013 | Local-First Tools Portfolio</title>
+    <meta name="description" content="A local-first collection of education, AI, productivity, and creative browser tools built with radical minimalism.">
+
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
-window.tailwind = window.tailwind || {};
-window.tailwind.config = {
-    darkMode: 'class',
-    theme: {
-        extend: {
+      window.tailwind = window.tailwind || {};
+      window.tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
             colors: {
-                ollama: {
-                    bg: '#ffffff',
-                    snow: '#fafafa',
-                    gray: '#e5e5e5',
-                    border: '#d4d4d4',
-                    stone: '#737373',
-                    mid: '#525252',
-                    nearBlack: '#262626',
-                    black: '#000000',
-                }
+              ollama: {
+                bg: '#ffffff',
+                snow: '#fafafa',
+                gray: '#e5e5e5',
+                border: '#d4d4d4',
+                controlBorder: '#8a8a8a',
+                muted: '#636363',
+                mid: '#525252',
+                nearBlack: '#262626',
+                black: '#000000',
+              }
             },
             fontFamily: {
-                sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-                mono: ['JetBrains Mono', 'monospace'],
+              sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+              mono: ['JetBrains Mono', 'monospace'],
             },
             borderRadius: {
-                'xl': '12px',
-                'full': '9999px',
+              xl: '12px',
+              full: '9999px',
             }
+          }
         }
-    }
-}
+      };
     </script>
-    
+
     <!-- Iconify CDN -->
     <script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
-    
+
     <style type="text/tailwindcss">
 @layer base {
-    body {
-        @apply bg-ollama-bg text-ollama-nearBlack font-sans selection:bg-ollama-gray;
-    }
-    h1, h2, h3 {
-        @apply text-ollama-black font-medium tracking-tight;
-    }
+  body {
+    @apply bg-ollama-bg text-ollama-nearBlack font-sans selection:bg-ollama-gray;
+  }
+  h1, h2, h3, h4 {
+    @apply text-ollama-black font-medium tracking-tight;
+  }
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  main:focus-visible {
+    outline: 2px solid #262626;
+    outline-offset: 2px;
+  }
 }
+
 @layer components {
-    .container-custom {
-        @apply max-w-[1024px] mx-auto px-6;
-    }
-    .container-wide {
-        @apply max-w-[1680px] mx-auto px-4 md:px-6 xl:px-8;
-    }
-    .btn-pill-black {
-        @apply px-6 py-2.5 bg-ollama-black text-white rounded-full transition-all duration-200 flex items-center justify-center gap-2 font-medium hover:opacity-90 active:scale-[0.98];
-    }
-    .btn-pill-gray {
-        @apply px-6 py-2.5 bg-ollama-gray text-ollama-nearBlack rounded-full transition-all duration-200 flex items-center justify-center gap-2 font-medium hover:bg-[#dbdbdb] active:scale-[0.98];
-    }
-    .btn-pill-white {
-        @apply px-6 py-2.5 bg-white text-ollama-mid border border-ollama-border rounded-full transition-all duration-200 flex items-center justify-center gap-2 font-medium hover:bg-ollama-snow active:scale-[0.98];
-    }
-    .filter-pill {
-        @apply px-4 py-1.5 rounded-full text-sm font-medium transition-all duration-200 bg-transparent text-ollama-stone hover:text-ollama-black;
-    }
-    .filter-pill.active {
-        @apply bg-ollama-gray text-ollama-nearBlack;
-    }
-    .project-card {
-        @apply bg-white border border-ollama-gray rounded-xl p-8 flex flex-col gap-6 transition-all duration-200 hover:border-ollama-border;
-    }
-    .toolbar-scroll {
-        @apply overflow-x-auto whitespace-nowrap;
-        scrollbar-width: thin;
-    }
-    .toolbar-scroll::-webkit-scrollbar {
-        height: 6px;
-    }
-    .tag-pill {
-        @apply px-2.5 py-0.5 rounded-full bg-ollama-gray text-ollama-stone text-[11px] font-medium uppercase tracking-wider;
-    }
-    .tech-pill {
-        @apply px-2 py-0.5 rounded-full bg-ollama-snow border border-ollama-gray text-ollama-stone text-[10px] font-medium;
-    }
+  .skip-link {
+    @apply fixed left-4 top-4 z-[100] -translate-y-24 rounded-full bg-ollama-black px-5 py-2.5 text-sm font-medium text-white;
+  }
+  .skip-link:focus {
+    @apply translate-y-0;
+  }
+  .container-custom {
+    @apply max-w-[1024px] mx-auto px-6;
+  }
+  .container-wide {
+    @apply max-w-[1680px] mx-auto px-4 md:px-6 xl:px-8;
+  }
+  .btn-pill-black {
+    @apply px-5 py-2 bg-ollama-black text-white rounded-full transition-colors duration-200 inline-flex items-center justify-center gap-1.5 font-medium hover:bg-ollama-nearBlack active:scale-[0.98];
+  }
+  .btn-pill-gray {
+    @apply px-5 py-2 bg-ollama-gray text-ollama-nearBlack rounded-full transition-colors duration-200 inline-flex items-center justify-center gap-1.5 font-medium hover:bg-[#dbdbdb] active:scale-[0.98];
+  }
+  .btn-pill-white {
+    @apply px-5 py-2 bg-white text-ollama-nearBlack border border-ollama-controlBorder rounded-full transition-colors duration-200 inline-flex items-center justify-center gap-1.5 font-medium hover:bg-ollama-snow active:scale-[0.98];
+  }
+  .filter-pill {
+    @apply px-3.5 py-1.5 rounded-full text-sm font-medium transition-colors duration-200 bg-transparent text-ollama-mid hover:text-ollama-black whitespace-nowrap;
+  }
+  .filter-pill.active {
+    @apply bg-ollama-nearBlack text-white hover:text-white;
+  }
+  .project-card {
+    @apply bg-white border border-ollama-gray rounded-xl p-6 flex flex-col gap-5 transition-colors duration-200 hover:border-ollama-controlBorder;
+  }
+  .project-card-featured {
+    @apply bg-white border border-ollama-controlBorder rounded-xl p-7 flex flex-col gap-5 transition-colors duration-200 hover:border-ollama-black;
+  }
+  .archive-card {
+    @apply bg-ollama-snow/80 border border-ollama-gray rounded-lg p-3.5 flex flex-col gap-2 transition-colors duration-200 hover:border-ollama-controlBorder hover:bg-white;
+  }
+  .toolbar-scroll {
+    @apply overflow-x-auto;
+    scrollbar-width: thin;
+  }
+  .toolbar-scroll::-webkit-scrollbar {
+    height: 6px;
+  }
+  .tag-pill {
+    @apply px-2.5 py-0.5 rounded-full bg-ollama-gray text-ollama-mid text-[11px] font-medium uppercase tracking-wider;
+  }
+  .tech-pill {
+    @apply px-2 py-0.5 rounded-full bg-ollama-snow border border-ollama-gray text-ollama-mid text-[11px] font-medium;
+  }
+  .featured-pill {
+    @apply px-2.5 py-0.5 rounded-full bg-ollama-nearBlack text-white text-[11px] font-medium uppercase tracking-wider;
+  }
+  .archive-link {
+    @apply text-xs font-medium text-ollama-mid underline underline-offset-2 decoration-ollama-border hover:text-ollama-black hover:decoration-ollama-black transition-colors;
+  }
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
 }
 
 /* Radical Minimalism: No Shadows */
-* { box-shadow: none !important; }
+* {
+  box-shadow: none !important;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
 
 /* Custom scrollbar */
-::-webkit-scrollbar { width: 6px; }
-::-webkit-scrollbar-track { @apply bg-white; }
-::-webkit-scrollbar-thumb { @apply bg-ollama-gray rounded-full; }
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #ffffff;
+}
+::-webkit-scrollbar-thumb {
+  background: #d4d4d4;
+  border-radius: 9999px;
+}
     </style>
 </head>
 <body class="antialiased overflow-x-hidden">
+    <a href="#main-content" class="skip-link">Skip to main content</a>
 
     <!-- Navigation -->
-    <nav id="main-nav" class="py-3 md:py-4 bg-white/80 backdrop-blur-sm sticky top-0 z-50">
-        <div class="container-custom flex items-center justify-between">
-            <div class="flex items-center gap-3 font-medium text-xl">
-                <span class="iconify text-ollama-black text-2xl" data-icon="lucide:box"></span>
+    <nav id="main-nav" aria-label="Main navigation" class="py-3 md:py-4 bg-white/90 backdrop-blur-sm sticky top-0 z-50 border-b border-ollama-gray/70">
+        <div class="container-custom flex items-center justify-between gap-4">
+            <a href="#about" class="flex items-center gap-2.5 font-medium text-lg md:text-xl text-ollama-black hover:opacity-80 transition-opacity shrink-0">
+                <span class="iconify text-ollama-black text-2xl" data-icon="lucide:box" aria-hidden="true"></span>
                 <span>PhilM013</span>
-            </div>
-            <div class="hidden md:flex items-center gap-10 text-sm font-medium text-ollama-stone">
+            </a>
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium text-ollama-mid">
                 <a href="#about" class="hover:text-ollama-black transition-colors">About</a>
                 <a href="#projects" class="hover:text-ollama-black transition-colors">Projects</a>
+                <a href="#archive" class="hover:text-ollama-black transition-colors">Archive</a>
                 <a href="#references" class="hover:text-ollama-black transition-colors">References</a>
-                <a href="https://github.com/philm013" class="hover:text-ollama-black transition-colors flex items-center gap-1">
-                    GitHub <span class="iconify" data-icon="lucide:arrow-up-right"></span>
+                <a href="https://github.com/Philm013" target="_blank" rel="noopener noreferrer" class="hover:text-ollama-black transition-colors inline-flex items-center gap-1">
+                    <span>GitHub</span>
+                    <span class="iconify" data-icon="lucide:arrow-up-right" aria-hidden="true"></span>
+                    <span class="sr-only"> (opens in new tab)</span>
                 </a>
             </div>
-            <div class="flex items-center gap-4">
-                <a href="https://github.com/philm013" class="btn-pill-black text-sm">
-                    Follow
+            <div class="flex items-center gap-2 shrink-0">
+                <a href="#archive" class="md:hidden text-xs font-medium text-ollama-mid hover:text-ollama-black px-2 py-1.5">Archive</a>
+                <a href="https://github.com/Philm013" target="_blank" rel="noopener noreferrer" class="btn-pill-black text-sm px-4 py-1.5">
+                    <span>Follow</span>
+                    <span class="sr-only"> PhilM013 on GitHub (opens in new tab)</span>
                 </a>
             </div>
         </div>
     </nav>
 
     <!-- Hero Section -->
-    <header id="about" class="pt-6 md:pt-8 pb-8 md:pb-10">
+    <header id="about" class="pt-8 md:pt-10 pb-8 md:pb-10">
         <div class="container-custom text-center space-y-4 md:space-y-5">
             <div class="flex justify-center">
                 <div class="w-10 h-10 rounded-full border border-ollama-gray flex items-center justify-center p-2">
-                    <span class="iconify text-xl text-ollama-black" data-icon="lucide:layout"></span>
+                    <span class="iconify text-xl text-ollama-black" data-icon="lucide:layout" aria-hidden="true"></span>
                 </div>
             </div>
-            
-            <h1 class="text-2xl md:text-3xl max-w-3xl mx-auto leading-[1.15] font-medium">
-                A local-first collection of tools built to stay <span class="text-ollama-stone">private</span>, <span class="text-ollama-stone">safe</span>, and <span class="text-ollama-stone">secure</span>.
+
+            <h1 class="text-2xl md:text-3xl max-w-3xl mx-auto leading-[1.2] font-medium">
+                A local-first collection of tools built to stay <span class="text-ollama-mid">private</span>, <span class="text-ollama-mid">safe</span>, and <span class="text-ollama-mid">secure</span>.
             </h1>
-            
-            <p class="text-sm md:text-base text-ollama-stone max-w-2xl mx-auto leading-relaxed font-normal">
+
+            <p class="text-sm md:text-base text-ollama-muted max-w-2xl mx-auto leading-relaxed font-normal">
                 Fast, minimal, and privacy-minded. Your data stays on-device whenever possible, with browser-native experiences designed for control and trust.
             </p>
-            
+
             <div class="flex flex-wrap justify-center gap-2 pt-1">
-                <a href="#projects" class="btn-pill-black px-6 py-2 text-sm">
-                    Browse Projects
-                </a>
-                <a href="#references" class="btn-pill-gray px-6 py-2 text-sm">
-                    References
-                </a>
-                <a href="https://github.com/philm013" class="btn-pill-white px-6 py-2 text-sm">
-                    GitHub
-                </a>
+                <a href="#projects" class="btn-pill-black text-sm">Browse Projects</a>
+                <a href="#archive" class="btn-pill-gray text-sm">Archive</a>
+                <a href="#references" class="btn-pill-white text-sm">References</a>
             </div>
         </div>
     </header>
 
-    <!-- Projects Section -->
-    <section id="projects" class="py-12 md:py-16 border-t border-ollama-gray">
-        <div class="container-wide">
-            <div class="mb-6">
-                <div>
-                    <h2 class="text-3xl font-medium">Projects</h2>
-                    <p class="text-ollama-stone mt-2">Driven by the shared project registry and ready for split-repo Pages hosting</p>
+    <main id="main-content" tabindex="-1">
+        <!-- Active & Featured Projects Section -->
+        <section id="projects" aria-labelledby="projects-heading" class="py-10 md:py-14 border-t border-ollama-gray">
+            <div class="container-wide">
+                <div class="mb-6">
+                    <h2 id="projects-heading" class="text-3xl font-medium">Projects</h2>
+                    <p class="text-ollama-muted mt-1.5 text-sm md:text-base">Featured platforms and active tools, sorted by recent updates.</p>
                 </div>
-            </div>
 
-            <div id="project-toolbar" class="sticky z-40 bg-white/80 backdrop-blur-sm border border-ollama-gray/80 rounded-b-xl rounded-t-none px-3 py-2.5 mb-10" style="top: var(--projects-toolbar-top, 72px);">
-                <div class="toolbar-scroll w-full">
-                    <div class="flex items-center gap-3 min-w-[920px] lg:min-w-0 w-full">
-                        <div class="flex items-center gap-3 flex-[1.5] min-w-0">
-                            <input id="search-input" type="search" placeholder="Search projects, tags, or tech" class="flex-1 min-w-[260px] px-4 py-2 rounded-full border border-ollama-gray bg-white text-sm outline-none focus:border-ollama-border" />
-                            <select id="sort-select" class="px-4 py-2 rounded-full border border-ollama-gray bg-white text-sm outline-none focus:border-ollama-border">
-                            <option value="title-asc">Sort: Name A-Z</option>
-                            <option value="title-desc">Sort: Name Z-A</option>
-                            <option value="docs-first">Sort: Docs First</option>
-                            <option value="launch-first">Sort: Launch First</option>
-                            </select>
-                            <select id="view-select" class="px-4 py-2 rounded-full border border-ollama-gray bg-white text-sm outline-none focus:border-ollama-border">
-                            <option value="grid">View: Grid</option>
-                            <option value="list">View: List</option>
-                            </select>
+                <div id="project-toolbar" class="sticky z-40 bg-white/95 backdrop-blur-sm border border-ollama-gray rounded-xl px-3 py-2.5 mb-8" style="top: var(--projects-toolbar-top, 64px);">
+                    <div class="flex flex-col lg:flex-row lg:items-center gap-2.5">
+                        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 flex-[1.4] min-w-0">
+                            <label for="search-input" class="sr-only">Search projects, tags, or technologies</label>
+                            <input id="search-input" type="search" placeholder="Search tools, tags, or tech" class="flex-1 min-w-0 px-4 py-2 rounded-full border border-ollama-controlBorder bg-white text-sm text-ollama-nearBlack placeholder:text-ollama-muted">
+                            <div class="flex items-center gap-2 shrink-0">
+                                <label for="sort-select" class="sr-only">Sort projects</label>
+                                <select id="sort-select" class="flex-1 sm:flex-none px-3.5 py-2 rounded-full border border-ollama-controlBorder bg-white text-sm text-ollama-nearBlack">
+                                    <option value="recent-desc">Sort: Recent First</option>
+                                    <option value="title-asc">Sort: Name A-Z</option>
+                                    <option value="title-desc">Sort: Name Z-A</option>
+                                </select>
+                                <label for="view-select" class="sr-only">Choose layout view</label>
+                                <select id="view-select" class="flex-1 sm:flex-none px-3.5 py-2 rounded-full border border-ollama-controlBorder bg-white text-sm text-ollama-nearBlack">
+                                    <option value="grid">View: Grid</option>
+                                    <option value="list">View: List</option>
+                                </select>
+                            </div>
                         </div>
 
-                        <div id="filter-container" class="flex items-center gap-1.5 px-1 py-1 bg-ollama-snow border border-ollama-gray rounded-full flex-1 min-w-[220px] overflow-x-auto">
-                            <button class="filter-pill active" data-filter="all">All</button>
+                        <div class="toolbar-scroll flex-1 min-w-0">
+                            <div id="filter-container" role="group" aria-label="Filter projects by category" class="inline-flex items-center gap-1 px-1 py-1 bg-ollama-snow border border-ollama-gray rounded-full">
+                                <button type="button" class="filter-pill active" data-filter="all" aria-pressed="true">All</button>
+                            </div>
                         </div>
 
-                        <div id="results-count" class="text-xs text-ollama-stone px-3 py-2 border border-ollama-gray rounded-full bg-white shrink-0 ml-auto">
-                            Showing 0 of 0
-                        </div>
+                        <p id="results-count" role="status" aria-live="polite" aria-atomic="true" class="text-xs text-ollama-mid px-3 py-1.5 border border-ollama-gray rounded-full bg-white shrink-0 self-start lg:self-auto whitespace-nowrap">
+                            Loading projects…
+                        </p>
                     </div>
                 </div>
-            </div>
 
-            <!-- Projects Grid -->
-            <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-7">
-                <!-- Cards will be injected here -->
-            </div>
+                <!-- Featured Subsection -->
+                <div id="featured-section" class="hidden mb-10">
+                    <div class="flex items-baseline justify-between gap-4 mb-4">
+                        <h3 id="featured-heading" class="text-sm font-medium uppercase tracking-wider text-ollama-mid">Featured</h3>
+                        <span id="featured-count" class="text-xs text-ollama-muted"></span>
+                    </div>
+                    <div id="featured-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+                </div>
 
-            <div id="empty-state" class="hidden mt-8 text-center text-ollama-stone text-sm">
-                No projects match the current filters.
-            </div>
-        </div>
-    </section>
+                <!-- Active Projects Subsection -->
+                <div id="active-section" class="hidden">
+                    <div class="flex items-baseline justify-between gap-4 mb-4">
+                        <h3 id="active-heading" class="text-sm font-medium uppercase tracking-wider text-ollama-mid">Active Tools</h3>
+                        <span id="active-count" class="text-xs text-ollama-muted"></span>
+                    </div>
+                    <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6"></div>
+                </div>
 
-    <section id="references" class="py-12 md:py-16 border-t border-ollama-gray bg-ollama-snow/50">
-        <div class="container-wide">
-            <div class="flex items-center justify-between gap-4 mb-8">
-                <div>
-                    <h2 class="text-3xl font-medium">Reference Library</h2>
-                    <p class="text-ollama-stone mt-2">Standalone documentation pages from the References folder</p>
+                <div id="active-empty" class="hidden py-8 text-center text-ollama-muted text-sm space-y-3">
+                    <p id="active-empty-text">No active tools match the current filters.</p>
+                </div>
+
+                <div id="empty-state" class="hidden py-12 text-center text-ollama-muted text-sm space-y-3">
+                    <p>No projects match the current filters.</p>
+                    <button id="clear-filters-btn" type="button" class="btn-pill-white text-xs px-4 py-1.5">Clear filters</button>
                 </div>
             </div>
+        </section>
 
-            <div id="references-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <!-- Reference cards injected here -->
-            </div>
+        <!-- Archive Section (quieter & more compact) -->
+        <section id="archive" aria-labelledby="archive-heading" class="py-10 md:py-12 border-t border-ollama-gray bg-ollama-snow/50">
+            <div class="container-wide">
+                <div class="flex flex-wrap items-baseline justify-between gap-2 mb-5">
+                    <div>
+                        <h2 id="archive-heading" class="text-lg font-medium text-ollama-mid">Archive</h2>
+                        <p class="text-xs text-ollama-muted mt-1">Earlier prototypes and proof-of-concept tools (April 2026 and earlier), kept live for reference.</p>
+                    </div>
+                    <span id="archive-count" class="text-xs text-ollama-muted"></span>
+                </div>
 
-            <div id="references-empty" class="hidden mt-6 text-center text-ollama-stone text-sm">
-                No reference pages were found.
+                <div id="archive-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3"></div>
+
+                <p id="archive-empty" class="hidden py-4 text-xs text-ollama-muted">
+                    No archived tools match the current filters.
+                </p>
             </div>
-        </div>
-    </section>
+        </section>
+
+        <!-- References Section -->
+        <section id="references" aria-labelledby="references-heading" class="py-10 md:py-14 border-t border-ollama-gray">
+            <div class="container-wide">
+                <div class="mb-6">
+                    <h2 id="references-heading" class="text-2xl font-medium">Reference Library</h2>
+                    <p class="text-ollama-muted mt-1 text-sm">Standalone documentation pages for libraries and reference repositories.</p>
+                </div>
+
+                <div id="references-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+
+                <p id="references-empty" class="hidden mt-4 text-center text-ollama-muted text-sm">
+                    No reference pages were found.
+                </p>
+            </div>
+        </section>
+    </main>
 
     <!-- Footer -->
-    <footer class="py-20 border-t border-ollama-gray">
-        <div class="container-custom text-center space-y-8">
-            <div class="flex justify-center gap-10 text-ollama-stone">
-                <a href="https://github.com/philm013" class="hover:text-ollama-black transition-colors"><span class="iconify text-xl" data-icon="simple-icons:github"></span></a>
-                <a href="#" class="hover:text-ollama-black transition-colors"><span class="iconify text-xl" data-icon="simple-icons:x"></span></a>
-                <a href="#" class="hover:text-ollama-black transition-colors"><span class="iconify text-xl" data-icon="simple-icons:linkedin"></span></a>
+    <footer class="py-12 border-t border-ollama-gray">
+        <div class="container-custom text-center space-y-4">
+            <div class="flex justify-center">
+                <a href="https://github.com/Philm013" target="_blank" rel="noopener noreferrer" aria-label="PhilM013 on GitHub (opens in new tab)" class="text-ollama-mid hover:text-ollama-black transition-colors p-2 rounded-full">
+                    <span class="iconify text-xl" data-icon="simple-icons:github" aria-hidden="true"></span>
+                </a>
             </div>
-            <div class="text-ollama-stone text-sm font-medium">
-                <p>&copy; 2026 PhilM013. Minimalism as a Service.</p>
-            </div>
+            <p class="text-ollama-muted text-xs font-medium">&copy; 2026 PhilM013. Minimalism as a Service.</p>
         </div>
     </footer>
 
     <!-- Scripts -->
     <script type="module">
-const grid = document.getElementById('projects-grid');
-const referencesGrid = document.getElementById('references-grid');
-const referencesEmpty = document.getElementById('references-empty');
-const emptyState = document.getElementById('empty-state');
-const filterContainer = document.getElementById('filter-container');
-const searchInput = document.getElementById('search-input');
-const sortSelect = document.getElementById('sort-select');
-const viewSelect = document.getElementById('view-select');
-const resultsCount = document.getElementById('results-count');
-const registryUrl = './projects/registry.json';
+      const featuredSection = document.getElementById('featured-section');
+      const featuredGrid = document.getElementById('featured-grid');
+      const featuredCount = document.getElementById('featured-count');
+      const activeSection = document.getElementById('active-section');
+      const activeGrid = document.getElementById('projects-grid');
+      const activeCount = document.getElementById('active-count');
+      const activeEmpty = document.getElementById('active-empty');
+      const archiveSection = document.getElementById('archive');
+      const archiveGrid = document.getElementById('archive-grid');
+      const archiveCount = document.getElementById('archive-count');
+      const archiveEmpty = document.getElementById('archive-empty');
+      const referencesGrid = document.getElementById('references-grid');
+      const referencesEmpty = document.getElementById('references-empty');
+      const emptyState = document.getElementById('empty-state');
+      const clearFiltersBtn = document.getElementById('clear-filters-btn');
+      const filterContainer = document.getElementById('filter-container');
+      const searchInput = document.getElementById('search-input');
+      const sortSelect = document.getElementById('sort-select');
+      const viewSelect = document.getElementById('view-select');
+      const resultsCount = document.getElementById('results-count');
+      const registryUrl = './projects/registry.json';
 
-const state = {
-    projects: [],
-    references: [],
-    filter: 'all',
-    query: '',
-    sort: 'title-asc',
-    view: 'grid'
-};
+      const state = {
+        projects: [],
+        references: [],
+        filter: 'all',
+        query: '',
+        sort: 'recent-desc',
+        view: 'grid'
+      };
 
-const ICON_BY_CATEGORY = {
-    ai: 'lucide:sparkles',
-    education: 'lucide:graduation-cap',
-    productivity: 'lucide:briefcase',
-    collab: 'lucide:users',
-    entertainment: 'lucide:gamepad-2'
-};
+      const ICON_BY_CATEGORY = {
+        ai: 'lucide:sparkles',
+        education: 'lucide:graduation-cap',
+        productivity: 'lucide:briefcase',
+        collab: 'lucide:users',
+        entertainment: 'lucide:gamepad-2'
+      };
 
-function toTitleCase(value) {
-    return value
-        .replace(/[-_]/g, ' ')
-        .replace(/([a-z])([A-Z])/g, '$1 $2')
-        .replace(/\s+/g, ' ')
-        .trim()
-        .replace(/\b\w/g, match => match.toUpperCase());
-}
+      function escapeHtml(value) {
+        return String(value ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
 
-function normalizeProject(project, defaults) {
-    const owner = project.owner || defaults.owner || 'philm013';
-    const repoName = project.repoName || project.folder;
-    const sourceBranch = project.sourceBranch || defaults.sourceBranch || 'main';
-    const pagesBranch = project.pagesBranch || defaults.pagesBranch || 'pages';
-    const stage = project.stage || defaults.stage || 'monorepo';
-    const futureSourceUrl = `https://github.com/${owner}/${repoName}`;
-    const liveUrl = project.liveUrl || `https://${owner}.github.io/${repoName}/`;
-    const explicitSourceUrl = project.sourceUrl || project.legacySourceUrl || futureSourceUrl;
-    const sourceUrl = stage === 'split' ? explicitSourceUrl : explicitSourceUrl;
-    const launchHref = stage === 'split' ? liveUrl : (project.launchPath || liveUrl);
-    const detailsHref = project.detailsUrl || project.docsPath || sourceUrl;
+      function safeHref(raw) {
+        if (!raw || typeof raw !== 'string') return '';
+        const trimmed = raw.trim();
+        if (
+          trimmed.startsWith('https://') ||
+          trimmed.startsWith('http://') ||
+          trimmed.startsWith('./') ||
+          trimmed.startsWith('/') ||
+          trimmed.startsWith('#')
+        ) {
+          return escapeHtml(trimmed);
+        }
+        return '';
+      }
 
-    return {
-        ...project,
-        owner,
-        repoName,
-        sourceBranch,
-        pagesBranch,
-        stage,
-        sourceUrl,
-        liveUrl,
-        launchHref,
-        detailsHref,
-        icon: project.icon || ICON_BY_CATEGORY[project.category] || 'lucide:folder',
-        tags: [...new Set([
-            ...(project.tags || []),
-            stage === 'split' ? 'Split Repo' : 'Monorepo',
-            `${pagesBranch} Branch`
-        ])]
-    };
-}
+      function toTitleCase(value) {
+        return String(value || '')
+          .replace(/[-_]/g, ' ')
+          .replace(/([a-z])([A-Z])/g, '$1 $2')
+          .replace(/\s+/g, ' ')
+          .trim()
+          .replace(/\b\w/g, match => match.toUpperCase());
+      }
 
-function sortProjects(projects) {
-    const sorted = [...projects];
-    const compareFeatured = (a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured));
-    switch (state.sort) {
-        case 'title-desc':
-            sorted.sort((a, b) => compareFeatured(a, b) || b.title.localeCompare(a.title));
+      function formatMonthYear(dateStr) {
+        if (!dateStr || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return '';
+        const parsed = new Date(`${dateStr}T00:00:00Z`);
+        if (Number.isNaN(parsed.getTime())) return '';
+        return new Intl.DateTimeFormat('en-US', {
+          month: 'short',
+          year: 'numeric',
+          timeZone: 'UTC'
+        }).format(parsed);
+      }
+
+      function normalizeProject(project, defaults) {
+        const owner = project.owner || defaults.owner || 'Philm013';
+        const repoName = project.repoName || project.folder || '';
+        const isPrivateRepo = Boolean(project.privateRepo);
+        const sourceUrl = isPrivateRepo
+          ? ''
+          : (project.sourceUrl || (repoName ? `https://github.com/${owner}/${repoName}` : ''));
+        const liveUrl = project.liveUrl || '';
+        const launchHref = liveUrl || project.launchPath || (project.hosting === 'pages' && repoName ? `https://${owner}.github.io/${repoName}/` : '');
+        const rawDetails = project.detailsUrl || '';
+        const detailsHref = rawDetails && rawDetails !== sourceUrl && rawDetails !== launchHref ? rawDetails : '';
+        const isArchived = project.status === 'archived';
+        const isFeatured = Boolean(project.featured) && !isArchived;
+        const lastUpdated = project.lastUpdated || '';
+
+        return {
+          ...project,
+          owner,
+          repoName,
+          isPrivateRepo,
+          isArchived,
+          isFeatured,
+          lastUpdated,
+          lastUpdatedLabel: formatMonthYear(lastUpdated),
+          sourceUrl,
+          launchHref,
+          detailsHref,
+          detailsLabel: project.detailsLabel || 'Details',
+          icon: project.icon || ICON_BY_CATEGORY[project.category] || 'lucide:folder',
+          tags: [...new Set(project.tags || [])],
+          techStack: [...new Set(project.techStack || [])]
+        };
+      }
+
+      function sortProjects(projects) {
+        const sorted = [...projects];
+        switch (state.sort) {
+          case 'title-asc':
+            sorted.sort((a, b) => a.title.localeCompare(b.title));
             break;
-        case 'docs-first':
-            sorted.sort((a, b) => compareFeatured(a, b) || Number(Boolean(b.detailsHref)) - Number(Boolean(a.detailsHref)) || a.title.localeCompare(b.title));
+          case 'title-desc':
+            sorted.sort((a, b) => b.title.localeCompare(a.title));
             break;
-        case 'launch-first':
-            sorted.sort((a, b) => compareFeatured(a, b) || Number(Boolean(b.launchHref)) - Number(Boolean(a.launchHref)) || a.title.localeCompare(b.title));
+          default:
+            sorted.sort((a, b) => (b.lastUpdated || '').localeCompare(a.lastUpdated || '') || a.title.localeCompare(b.title));
             break;
-        default:
-            sorted.sort((a, b) => compareFeatured(a, b) || a.title.localeCompare(b.title));
-            break;
-    }
-    return sorted;
-}
+        }
+        return sorted;
+      }
 
-function filterProjects() {
-    const query = state.query.trim().toLowerCase();
-    return state.projects.filter(project => {
-        const matchesFilter = state.filter === 'all' || project.category === state.filter;
-        if (!matchesFilter) return false;
-        if (!query) return true;
-        const haystack = [
+      function filterProjects() {
+        const query = state.query.trim().toLowerCase();
+        return state.projects.filter(project => {
+          const matchesFilter = state.filter === 'all' || project.category === state.filter;
+          if (!matchesFilter) return false;
+          if (!query) return true;
+          const haystack = [
             project.title,
             project.description,
+            project.category,
             project.repoName,
-            ...(project.tags || []),
-            ...(project.techStack || [])
-        ].join(' ').toLowerCase();
-        return haystack.includes(query);
-    });
-}
-
-function applyViewClass() {
-    if (state.view === 'grid') {
-        grid.className = 'grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-7';
-        return;
-    }
-    grid.className = 'grid grid-cols-1 gap-0 border border-ollama-gray rounded-xl overflow-hidden bg-white';
-}
-
-function renderProjectCard(project) {
-    const card = document.createElement('div');
-    card.className = 'project-card p-7';
-
-    card.innerHTML = `
-        <div class="space-y-3 flex-grow">
-            <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-ollama-snow border border-ollama-gray flex items-center justify-center shrink-0">
-                    <span class="iconify text-xl text-ollama-black" data-icon="${project.icon}"></span>
-                </div>
-                <div>
-                    <h3 class="text-xl font-medium">${project.title}</h3>
-                    <p class="text-xs text-ollama-stone uppercase tracking-wider">${toTitleCase(project.category)}</p>
-                </div>
-            </div>
-            <p class="text-ollama-stone leading-relaxed">${project.description}</p>
-            <p class="text-xs text-ollama-stone">Repo ${project.repoName} · ${project.hosting || 'pages'} · ${project.sourceBranch} -> ${project.pagesBranch}</p>
-            <div class="flex flex-wrap gap-1.5">
-                ${(project.techStack || []).map(tech => `<span class="tech-pill">${tech}</span>`).join('')}
-            </div>
-            <div class="flex flex-wrap gap-1.5">
-                ${(project.tags || []).map(tag => `<span class="tag-pill">${tag}</span>`).join('')}
-            </div>
-        </div>
-        <div class="pt-5 border-t border-ollama-gray flex flex-wrap gap-3">
-            ${project.detailsHref ? `<a href="${project.detailsHref}" class="btn-pill-white text-xs px-4 py-2">Details</a>` : ''}
-            <a href="${project.sourceUrl}" target="_blank" rel="noreferrer" class="btn-pill-white text-xs px-4 py-2">Source</a>
-            ${project.launchHref ? `<a href="${project.launchHref}" target="_blank" rel="noreferrer" class="btn-pill-black text-xs px-4 py-2">Launch</a>` : ''}
-        </div>
-    `;
-
-    return card;
-}
-
-function renderProjectListHeader() {
-    const header = document.createElement('div');
-    header.className = 'hidden md:grid grid-cols-12 gap-3 px-4 py-2 text-[11px] uppercase tracking-wider text-ollama-stone bg-ollama-snow border-b border-ollama-gray';
-    header.innerHTML = `
-        <div class="col-span-4">Project</div>
-        <div class="col-span-2">Category</div>
-        <div class="col-span-3">Repo</div>
-        <div class="col-span-3 text-right">Actions</div>
-    `;
-    return header;
-}
-
-function renderProjectListRow(project) {
-    const row = document.createElement('article');
-    row.className = 'grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-3 px-4 py-3 border-b border-ollama-gray last:border-b-0';
-
-    row.innerHTML = `
-        <div class="md:col-span-4 flex items-center gap-2 min-w-0">
-            <span class="iconify text-base text-ollama-mid shrink-0" data-icon="${project.icon}"></span>
-            <div class="min-w-0">
-                <p class="text-sm font-medium text-ollama-nearBlack truncate">${project.title}</p>
-                <p class="text-xs text-ollama-stone truncate md:hidden">${project.description}</p>
-            </div>
-        </div>
-        <div class="md:col-span-2 text-xs text-ollama-mid uppercase tracking-wider flex items-center">${toTitleCase(project.category)}</div>
-        <div class="md:col-span-3 text-xs text-ollama-stone flex items-center truncate">${project.repoName} · ${project.pagesBranch}</div>
-        <div class="md:col-span-3 flex md:justify-end gap-2 items-center flex-wrap">
-            ${project.detailsHref ? `<a href="${project.detailsHref}" class="btn-pill-white text-[11px] px-3 py-1.5">Details</a>` : ''}
-            <a href="${project.sourceUrl}" target="_blank" rel="noreferrer" class="btn-pill-white text-[11px] px-3 py-1.5">Source</a>
-            ${project.launchHref ? `<a href="${project.launchHref}" target="_blank" rel="noreferrer" class="btn-pill-black text-[11px] px-3 py-1.5">Launch</a>` : ''}
-        </div>
-    `;
-
-    return row;
-}
-
-function renderProjects() {
-    applyViewClass();
-    const output = sortProjects(filterProjects());
-    grid.innerHTML = '';
-    if (resultsCount) {
-        resultsCount.textContent = `Showing ${output.length} of ${state.projects.length}`;
-    }
-
-    emptyState.classList.toggle('hidden', output.length > 0);
-
-    if (state.view === 'list' && output.length > 0) {
-        grid.appendChild(renderProjectListHeader());
-    }
-
-    output.forEach(project => {
-        if (state.view === 'list') {
-            grid.appendChild(renderProjectListRow(project));
-        } else {
-            grid.appendChild(renderProjectCard(project));
-        }
-    });
-}
-
-function renderReferences() {
-    referencesGrid.innerHTML = '';
-    referencesEmpty.classList.toggle('hidden', state.references.length > 0);
-
-    state.references.forEach(ref => {
-        const card = document.createElement('article');
-        card.className = 'project-card p-6';
-        card.innerHTML = `
-            <div class="flex items-center justify-between gap-4">
-                <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-xl bg-ollama-bg border border-ollama-gray flex items-center justify-center">
-                        <span class="iconify text-xl text-ollama-black" data-icon="lucide:book-marked"></span>
-                    </div>
-                    <div>
-                        <h3 class="text-lg font-medium">${ref.title}</h3>
-                        <p class="text-sm text-ollama-stone">Reference page</p>
-                    </div>
-                </div>
-                <a href="${ref.path}" target="_blank" rel="noreferrer" class="btn-pill-black text-xs px-4 py-2">Open</a>
-            </div>
-        `;
-        referencesGrid.appendChild(card);
-    });
-}
-
-function renderFilterButtons() {
-    const categories = [...new Set(state.projects.map(project => project.category))].sort();
-    filterContainer.innerHTML = '<button class="filter-pill active" data-filter="all">All</button>';
-
-    categories.forEach(category => {
-        const button = document.createElement('button');
-        button.className = 'filter-pill';
-        button.dataset.filter = category;
-        button.textContent = toTitleCase(category);
-        filterContainer.appendChild(button);
-    });
-
-    Array.from(filterContainer.querySelectorAll('.filter-pill')).forEach(button => {
-        button.addEventListener('click', () => {
-            state.filter = button.dataset.filter;
-            Array.from(filterContainer.querySelectorAll('.filter-pill')).forEach(el => el.classList.remove('active'));
-            button.classList.add('active');
-            renderProjects();
+            project.lastUpdatedLabel,
+            project.isArchived ? 'archive archived poc' : 'active',
+            project.isFeatured ? 'featured' : '',
+            ...project.tags,
+            ...project.techStack
+          ].join(' ').toLowerCase();
+          return haystack.includes(query);
         });
-    });
-}
+      }
 
-async function fetchRegistry() {
-    try {
-        const response = await fetch(registryUrl, { cache: 'no-store' });
-        if (!response.ok) return null;
-        return response.json();
-    } catch {
-        return null;
-    }
-}
+      function renderActionLink(href, label, ariaLabel, className, isExternal = true) {
+        const cleanHref = safeHref(href);
+        if (!cleanHref) return '';
+        const targetAttrs = isExternal ? ' target="_blank" rel="noopener noreferrer"' : '';
+        const srSuffix = isExternal ? '<span class="sr-only"> (opens in new tab)</span>' : '';
+        return `<a href="${cleanHref}"${targetAttrs} aria-label="${escapeHtml(ariaLabel)}" class="${className}">${escapeHtml(label)}${srSuffix}</a>`;
+      }
 
-function loadFallbackData() {
-    state.projects = [
-        {
+      function renderProjectCard(project, headingTag = 'h4') {
+        const card = document.createElement('article');
+        card.className = project.isFeatured ? 'project-card-featured' : 'project-card';
+
+        const metaParts = [toTitleCase(project.category)];
+        if (project.lastUpdatedLabel) metaParts.push(project.lastUpdatedLabel);
+        const metaText = metaParts.join(' · ');
+
+        const launchIsExternal = /^https?:\/\//.test(project.launchHref);
+        const launchLabel = project.hosting === 'custom' && project.stage === 'monorepo' ? 'Open Local App' : 'Launch';
+        const actions = [
+          renderActionLink(
+            project.launchHref,
+            launchLabel,
+            `${launchLabel} ${project.title}${launchIsExternal ? ' (opens in new tab)' : ''}`,
+            'btn-pill-black text-xs px-4 py-1.5',
+            launchIsExternal
+          ),
+          project.detailsHref
+            ? renderActionLink(
+              project.detailsHref,
+              project.detailsLabel,
+              `Open ${project.detailsLabel} for ${project.title} (opens in new tab)`,
+              'btn-pill-white text-xs px-3.5 py-1.5',
+              /^https?:\/\//.test(project.detailsHref)
+            )
+            : '',
+          project.sourceUrl
+            ? renderActionLink(
+              project.sourceUrl,
+              'Source',
+              `View source code for ${project.title} on GitHub (opens in new tab)`,
+              'btn-pill-white text-xs px-3.5 py-1.5',
+              true
+            )
+            : ''
+        ].filter(Boolean).join('');
+
+        const badge = project.isFeatured ? '<span class="featured-pill shrink-0">Featured</span>' : '';
+
+        card.innerHTML = `
+          <div class="space-y-3 flex-grow">
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 rounded-xl bg-ollama-snow border border-ollama-gray flex items-center justify-center shrink-0">
+                  <span class="iconify text-xl text-ollama-black" data-icon="${escapeHtml(project.icon)}" aria-hidden="true"></span>
+                </div>
+                <div class="min-w-0">
+                  <${headingTag} class="text-lg font-medium leading-snug">${escapeHtml(project.title)}</${headingTag}>
+                  <p class="text-xs text-ollama-muted">${escapeHtml(metaText)}</p>
+                </div>
+              </div>
+              ${badge}
+            </div>
+            <p class="text-sm text-ollama-mid leading-relaxed">${escapeHtml(project.description)}</p>
+            ${project.techStack.length ? `
+              <div class="flex flex-wrap gap-1.5">
+                ${project.techStack.map(tech => `<span class="tech-pill">${escapeHtml(tech)}</span>`).join('')}
+              </div>
+            ` : ''}
+            ${project.tags.length ? `
+              <div class="flex flex-wrap gap-1.5">
+                ${project.tags.map(tag => `<span class="tag-pill">${escapeHtml(tag)}</span>`).join('')}
+              </div>
+            ` : ''}
+          </div>
+          <div class="pt-4 border-t border-ollama-gray flex flex-wrap gap-2">
+            ${actions}
+          </div>
+        `;
+
+        return card;
+      }
+
+      function renderArchiveCard(project) {
+        const card = document.createElement('article');
+        card.className = 'archive-card';
+
+        const metaParts = [toTitleCase(project.category)];
+        if (project.lastUpdatedLabel) metaParts.push(project.lastUpdatedLabel);
+
+        const launchIsExternal = /^https?:\/\//.test(project.launchHref);
+        const launchLabel = project.hosting === 'custom' && project.stage === 'monorepo' ? 'Local' : 'Open';
+        const actions = [
+          renderActionLink(
+            project.launchHref,
+            launchLabel,
+            `${launchLabel} ${project.title}${launchIsExternal ? ' (opens in new tab)' : ''}`,
+            'archive-link',
+            launchIsExternal
+          ),
+          project.sourceUrl
+            ? renderActionLink(
+              project.sourceUrl,
+              'Source',
+              `View source code for ${project.title} on GitHub (opens in new tab)`,
+              'archive-link',
+              true
+            )
+            : ''
+        ].filter(Boolean).join('');
+
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2 min-w-0">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="w-7 h-7 rounded-md bg-white border border-ollama-gray flex items-center justify-center shrink-0">
+                <span class="iconify text-sm text-ollama-mid" data-icon="${escapeHtml(project.icon)}" aria-hidden="true"></span>
+              </span>
+              <h3 class="text-sm font-medium text-ollama-nearBlack truncate">${escapeHtml(project.title)}</h3>
+            </div>
+          </div>
+          <p class="text-xs text-ollama-muted leading-snug line-clamp-2 flex-grow">${escapeHtml(project.description)}</p>
+          <div class="pt-2 border-t border-ollama-gray/70 flex items-center justify-between gap-2">
+            <span class="text-[11px] text-ollama-muted truncate">${escapeHtml(metaParts.join(' · '))}</span>
+            <div class="flex items-center gap-2.5 shrink-0">${actions}</div>
+          </div>
+        `;
+
+        return card;
+      }
+
+      function renderListRow(project, isArchive = false) {
+        const item = document.createElement('li');
+        item.className = isArchive
+          ? 'grid grid-cols-1 md:grid-cols-12 gap-1.5 md:gap-3 px-3.5 py-2.5 border-b border-ollama-gray last:border-b-0 items-center bg-ollama-snow/60'
+          : 'grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-3 px-4 py-3 border-b border-ollama-gray last:border-b-0 items-center bg-white';
+
+        const launchIsExternal = /^https?:\/\//.test(project.launchHref);
+        const launchLabel = project.hosting === 'custom' && project.stage === 'monorepo' ? 'Local' : 'Launch';
+        const actions = isArchive
+          ? [
+            renderActionLink(project.launchHref, launchLabel, `${launchLabel} ${project.title}${launchIsExternal ? ' (opens in new tab)' : ''}`, 'archive-link', launchIsExternal),
+            project.sourceUrl ? renderActionLink(project.sourceUrl, 'Source', `View source code for ${project.title} on GitHub (opens in new tab)`, 'archive-link', true) : ''
+          ].filter(Boolean).join('')
+          : [
+            renderActionLink(project.launchHref, launchLabel, `${launchLabel} ${project.title}${launchIsExternal ? ' (opens in new tab)' : ''}`, 'btn-pill-black text-xs px-3 py-1', launchIsExternal),
+            project.detailsHref ? renderActionLink(project.detailsHref, project.detailsLabel, `Open ${project.detailsLabel} for ${project.title} (opens in new tab)`, 'btn-pill-white text-xs px-3 py-1', /^https?:\/\//.test(project.detailsHref)) : '',
+            project.sourceUrl ? renderActionLink(project.sourceUrl, 'Source', `View source code for ${project.title} on GitHub (opens in new tab)`, 'btn-pill-white text-xs px-3 py-1', true) : ''
+          ].filter(Boolean).join('');
+
+        item.innerHTML = `
+          <div class="md:col-span-5 flex items-center gap-2.5 min-w-0">
+            <span class="iconify ${isArchive ? 'text-sm text-ollama-muted' : 'text-base text-ollama-mid'} shrink-0" data-icon="${escapeHtml(project.icon)}" aria-hidden="true"></span>
+            <div class="min-w-0">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="${isArchive ? 'text-xs font-medium text-ollama-nearBlack' : 'text-sm font-medium text-ollama-nearBlack'} truncate">${escapeHtml(project.title)}</span>
+                ${project.isFeatured ? '<span class="featured-pill shrink-0 text-[10px] py-0">Featured</span>' : ''}
+              </div>
+              <p class="text-xs text-ollama-muted truncate md:hidden">${escapeHtml(project.description)}</p>
+            </div>
+          </div>
+          <div class="md:col-span-2 text-xs text-ollama-muted">${escapeHtml(toTitleCase(project.category))}</div>
+          <div class="md:col-span-2 text-xs text-ollama-muted">${escapeHtml(project.lastUpdatedLabel || '—')}</div>
+          <div class="md:col-span-3 flex md:justify-end gap-2 items-center flex-wrap">${actions}</div>
+        `;
+
+        return item;
+      }
+
+      function renderCollection(container, items, viewMode, renderer, isArchive = false) {
+        container.innerHTML = '';
+        if (items.length === 0) return;
+
+        if (viewMode === 'list') {
+          const list = document.createElement('ul');
+          list.className = 'border border-ollama-gray rounded-xl overflow-hidden';
+          items.forEach(project => list.appendChild(renderListRow(project, isArchive)));
+          container.appendChild(list);
+          return;
+        }
+
+        items.forEach(project => container.appendChild(renderer(project)));
+      }
+
+      function applyGridClasses() {
+        if (state.view === 'list') {
+          featuredGrid.className = 'block';
+          activeGrid.className = 'block';
+          archiveGrid.className = 'block';
+          return;
+        }
+        featuredGrid.className = 'grid grid-cols-1 md:grid-cols-2 gap-6';
+        activeGrid.className = 'grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6';
+        archiveGrid.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3';
+      }
+
+      function renderProjects() {
+        applyGridClasses();
+        const filtered = sortProjects(filterProjects());
+        const featured = filtered.filter(project => project.isFeatured);
+        const active = filtered.filter(project => !project.isArchived && !project.isFeatured);
+        const archived = filtered.filter(project => project.isArchived);
+
+        const totalActive = state.projects.filter(project => !project.isArchived).length;
+        const totalArchived = state.projects.filter(project => project.isArchived).length;
+        const isFiltered = state.filter !== 'all' || state.query.trim() !== '';
+
+        if (resultsCount) {
+          resultsCount.textContent = isFiltered
+            ? `${featured.length + active.length} active · ${archived.length} archived matched`
+            : `${totalActive} active · ${totalArchived} archived`;
+        }
+
+        featuredSection.classList.toggle('hidden', featured.length === 0);
+        featuredCount.textContent = `${featured.length} ${featured.length === 1 ? 'project' : 'projects'}`;
+        renderCollection(featuredGrid, featured, state.view, project => renderProjectCard(project, 'h4'), false);
+
+        activeSection.classList.toggle('hidden', active.length === 0);
+        activeCount.textContent = `${active.length} ${active.length === 1 ? 'tool' : 'tools'}`;
+        renderCollection(activeGrid, active, state.view, project => renderProjectCard(project, 'h4'), false);
+
+        const noCurrent = featured.length === 0 && active.length === 0;
+        const noneAtAll = filtered.length === 0;
+
+        emptyState.classList.toggle('hidden', !noneAtAll);
+        activeEmpty.classList.toggle('hidden', noneAtAll || !noCurrent);
+
+        archiveSection.classList.toggle('hidden', noneAtAll && isFiltered);
+        archiveCount.textContent = `${archived.length} ${archived.length === 1 ? 'tool' : 'tools'}`;
+        archiveEmpty.classList.toggle('hidden', archived.length > 0 || noneAtAll);
+        renderCollection(archiveGrid, archived, state.view, renderArchiveCard, true);
+      }
+
+      function renderReferences() {
+        referencesGrid.innerHTML = '';
+        referencesEmpty.classList.toggle('hidden', state.references.length > 0);
+
+        state.references.forEach(ref => {
+          const card = document.createElement('article');
+          card.className = 'project-card p-5';
+          const openLink = renderActionLink(
+            ref.path,
+            'Open',
+            `Open ${ref.title} reference page (opens in new tab)`,
+            'btn-pill-black text-xs px-4 py-1.5 shrink-0',
+            true
+          );
+          card.innerHTML = `
+            <div class="flex items-center justify-between gap-4">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 rounded-xl bg-ollama-snow border border-ollama-gray flex items-center justify-center shrink-0">
+                  <span class="iconify text-xl text-ollama-black" data-icon="lucide:book-marked" aria-hidden="true"></span>
+                </div>
+                <div class="min-w-0">
+                  <h3 class="text-base font-medium truncate">${escapeHtml(ref.title)}</h3>
+                  <p class="text-xs text-ollama-muted">Reference page</p>
+                </div>
+              </div>
+              ${openLink}
+            </div>
+          `;
+          referencesGrid.appendChild(card);
+        });
+      }
+
+      function renderFilterButtons() {
+        const categories = [...new Set(state.projects.map(project => project.category))].sort();
+        filterContainer.innerHTML = '';
+
+        const allBtn = document.createElement('button');
+        allBtn.type = 'button';
+        allBtn.className = 'filter-pill active';
+        allBtn.dataset.filter = 'all';
+        allBtn.setAttribute('aria-pressed', 'true');
+        allBtn.textContent = 'All';
+        filterContainer.appendChild(allBtn);
+
+        categories.forEach(category => {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'filter-pill';
+          button.dataset.filter = category;
+          button.setAttribute('aria-pressed', 'false');
+          button.textContent = toTitleCase(category);
+          filterContainer.appendChild(button);
+        });
+
+        Array.from(filterContainer.querySelectorAll('.filter-pill')).forEach(button => {
+          button.addEventListener('click', () => {
+            state.filter = button.dataset.filter;
+            Array.from(filterContainer.querySelectorAll('.filter-pill')).forEach(el => {
+              const isSelected = el === button;
+              el.classList.toggle('active', isSelected);
+              el.setAttribute('aria-pressed', String(isSelected));
+            });
+            renderProjects();
+          });
+        });
+      }
+
+      function resetFilters() {
+        state.filter = 'all';
+        state.query = '';
+        searchInput.value = '';
+        Array.from(filterContainer.querySelectorAll('.filter-pill')).forEach(el => {
+          const isAll = el.dataset.filter === 'all';
+          el.classList.toggle('active', isAll);
+          el.setAttribute('aria-pressed', String(isAll));
+        });
+        renderProjects();
+        searchInput.focus();
+      }
+
+      async function fetchRegistry() {
+        try {
+          const response = await fetch(registryUrl, { cache: 'no-store' });
+          if (!response.ok) return null;
+          return response.json();
+        } catch {
+          return null;
+        }
+      }
+
+      function loadFallbackData() {
+        state.projects = [
+          normalizeProject({
             id: 'portfolio-control-plane',
             title: 'Portfolio Control Plane',
             description: 'Unable to load projects/registry.json. Serve the repo over HTTP or use the published site to load the portfolio registry.',
             category: 'productivity',
-            tags: ['Fallback', 'Registry'],
+            tags: ['Fallback'],
             techStack: ['HTML', 'JSON'],
             icon: 'lucide:triangle-alert',
             repoName: 'philm013.github.io',
-            sourceBranch: 'main',
-            pagesBranch: 'pages',
-            sourceUrl: 'https://github.com/philm013/philm013.github.io',
-            launchHref: './index.html',
-            detailsHref: './README.md'
+            sourceUrl: 'https://github.com/Philm013/philm013.github.io',
+            launchPath: './index.html',
+            hosting: 'pages',
+            stage: 'monorepo',
+            status: 'active'
+          }, {})
+        ];
+
+        state.references = [
+          { title: 'Repo References', path: './References/RepoReferences.html' },
+          { title: 'JS Libraries', path: './References/JS-Libraries.html' }
+        ];
+      }
+
+      function bindControls() {
+        searchInput.addEventListener('input', event => {
+          state.query = event.target.value || '';
+          renderProjects();
+        });
+
+        sortSelect.addEventListener('change', event => {
+          state.sort = event.target.value;
+          renderProjects();
+        });
+
+        viewSelect.addEventListener('change', event => {
+          state.view = event.target.value;
+          renderProjects();
+        });
+
+        if (clearFiltersBtn) {
+          clearFiltersBtn.addEventListener('click', resetFilters);
         }
-    ];
+      }
 
-    state.references = [
-        { title: 'Repo References', path: './References/RepoReferences.html' },
-        { title: 'JS Libraries', path: './References/JS-Libraries.html' }
-    ];
-}
+      function syncToolbarOffset() {
+        const nav = document.getElementById('main-nav');
+        const toolbar = document.getElementById('project-toolbar');
+        if (!nav || !toolbar) return;
+        const navHeight = Math.ceil(nav.getBoundingClientRect().height);
+        document.documentElement.style.setProperty('--projects-toolbar-top', `${navHeight}px`);
+      }
 
-function bindControls() {
-    searchInput.addEventListener('input', event => {
-        state.query = event.target.value || '';
+      async function initPortfolio() {
+        bindControls();
+        syncToolbarOffset();
+        window.addEventListener('resize', syncToolbarOffset);
+
+        const registry = await fetchRegistry();
+
+        if (!registry) {
+          loadFallbackData();
+        } else {
+          const defaults = registry.defaults || {};
+          state.projects = (registry.projects || []).map(project => normalizeProject(project, defaults));
+          state.references = [...(registry.references || [])].sort((a, b) => a.title.localeCompare(b.title));
+        }
+
+        renderFilterButtons();
         renderProjects();
-    });
+        renderReferences();
+      }
 
-    sortSelect.addEventListener('change', event => {
-        state.sort = event.target.value;
-        renderProjects();
-    });
-
-    viewSelect.addEventListener('change', event => {
-        state.view = event.target.value;
-        renderProjects();
-    });
-}
-
-function syncToolbarOffset() {
-    const nav = document.getElementById('main-nav');
-    const toolbar = document.getElementById('project-toolbar');
-    if (!nav || !toolbar) return;
-    const navHeight = Math.ceil(nav.getBoundingClientRect().height);
-    document.documentElement.style.setProperty('--projects-toolbar-top', `${navHeight}px`);
-}
-
-async function initPortfolio() {
-    bindControls();
-    syncToolbarOffset();
-    window.addEventListener('resize', syncToolbarOffset);
-
-    const registry = await fetchRegistry();
-
-    if (!registry) {
-        loadFallbackData();
-    } else {
-        const defaults = registry.defaults || {};
-        state.projects = (registry.projects || [])
-            .map(project => normalizeProject(project, defaults))
-            .sort((a, b) => a.title.localeCompare(b.title));
-        state.references = (registry.references || [])
-            .sort((a, b) => a.title.localeCompare(b.title));
-    }
-
-    renderFilterButtons();
-    renderProjects();
-    renderReferences();
-}
-
-initPortfolio();
+      initPortfolio();
     </script>
 </body>
 </html>

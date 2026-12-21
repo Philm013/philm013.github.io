@@ -68,6 +68,12 @@ Each project in `projects/registry.json` should describe the public state of tha
 | `launchPath` | optional | Local monorepo launch path; mainly for projects that still launch from this repo |
 | `stage` | yes | `split` for standalone repos, `monorepo` for local holdouts |
 | `hosting` | yes | `pages` for GitHub Pages, `custom` for non-Pages hosting |
+| `status` | optional | `active` (default) or `archived` (rendered in the compact Archive section) |
+| `featured` | optional | `true` to highlight in the Featured section |
+| `lastUpdated` | optional | `YYYY-MM-DD` date used for default Recent First sorting |
+| `pagesBranch` | optional | Publishing branch override (`main`, `gh-pages`, `github-pages`, `pages`) |
+| `privateRepo` | optional | `true` to omit the public `Source` link when the repo is private |
+| `detailsLabel` | optional | Custom label for a distinct `detailsUrl` link (e.g., `Bookmarklet`, `Mineral Viewer`) |
 | `notes` | optional | Maintenance note for unusual cases |
 
 ### Recommended patterns

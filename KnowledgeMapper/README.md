@@ -16,7 +16,7 @@ First, navigate to the `server` directory:
 cd server
 ```
 
-Create a `.env` file in the `server` directory by copying the example. This file will hold your secret API keys.
+Create a `.env` file in the `server` directory by copying `.env.example` (do not commit `.env`). This file will hold your secret API keys.
 ```
 # .env file in /server directory
 # Get your key from Google AI Studio: https://aistudio.google.com/app/apikey

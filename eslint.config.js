@@ -34,8 +34,8 @@ module.exports = [
     },
   },
   {
-    // Node.js server files — add node globals
-    files: ['**/server/**/*.js'],
+    // Node.js config and server files — add node globals
+    files: ['eslint.config.js', 'scripts/**/*.mjs', '**/server/**/*.js'],
     languageOptions: {
       globals: {
         ...globals.node,
@@ -43,9 +43,16 @@ module.exports = [
     },
   },
   {
-    // Ignore third-party and build directories
+    // Ignore third-party, generated bundles, scratch files, and legacy/split app folders
     ignores: [
       'node_modules/**',
+      '**/node_modules/**',
+      'temp/**',
+      'TEMP/**',
+      'GeologyKit/**',
+      'TripTik/**',
+      'KnowledgeMapper/**',
+      'MarkedUp/**',
       '**/LocalChatExampleComprehensive.html',
       '**/LocalChatExampleBasic.html',
       '**/LocalMind.html',
